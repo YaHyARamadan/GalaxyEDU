@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════
+   CODING UNIVERSE — Global Design System
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* Fonts */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body:    'Rajdhani', sans-serif;
+  --font-arabic:  'Cairo', sans-serif;
+  --font-mono:    'Courier New', 'Consolas', monospace;
+
+  /* Brand Colors */
+  --clr-purple:   #a855f7;
+  --clr-fuchsia:  #d946ef;
+  --clr-cyan:     #22d3ee;
+  --clr-dark:     #0d0620;
+}
+
+/* ── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+/* ── Typography defaults ── */
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Orbitron headings */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+}
+
+/* Cairo for Arabic text */
+[lang="ar"], [dir="rtl"], .arabic {
+  font-family: var(--font-arabic) !important;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(13, 6, 32, 0.6); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--clr-purple), var(--clr-fuchsia));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--clr-fuchsia); }
+
+/* ── Animations ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 8px var(--clr-purple), 0 0 20px var(--clr-purple); }
+  50%       { text-shadow: 0 0 16px var(--clr-fuchsia), 0 0 40px var(--clr-fuchsia), 0 0 60px var(--clr-purple); }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ── Utility Classes ── */
+.font-display  { font-family: var(--font-display) !important; }
+.font-body     { font-family: var(--font-body) !important; }
+.font-arabic   { font-family: var(--font-arabic) !important; }
+
+.text-shimmer {
+  background: linear-gradient(90deg, var(--clr-purple), var(--clr-fuchsia), var(--clr-cyan), var(--clr-fuchsia), var(--clr-purple));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+.glow-text {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+/* ── Terminal cursor blink fix ── */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink { animation: cursor-blink 1s step-end infinite; }
+
+/* ── Glassmorphism card ── */
+.glass {
+  background: rgba(13, 6, 32, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 16px;
+}
